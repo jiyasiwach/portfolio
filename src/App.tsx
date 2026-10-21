@@ -32,11 +32,11 @@ export default function App() {
             <p className="mt-5 max-w-xl text-lg text-muted">{profile.tagline}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#projects" className="rounded-md bg-gold px-5 py-2.5 font-semibold text-bg hover:bg-yellow-300">See the work</a>
-              <a href={projects[0].live} target="_blank" rel="noreferrer" className="rounded-md border border-gold-dim px-5 py-2.5 font-semibold text-gold hover:bg-gold/10">Try CyberSec RAG Copilot ↗</a>
+              <a href={projects[0].live} target="_blank" rel="noreferrer" className="rounded-md border border-gold-dim px-5 py-2.5 font-semibold text-gold hover:bg-gold/10">Try CropWise ↗</a>
               <a href={profile.github} target="_blank" rel="noreferrer" className="rounded-md border border-line px-5 py-2.5 text-text hover:border-gold-dim">GitHub</a>
             </div>
             <div className="mt-10 flex gap-8 font-mono text-xs text-muted">
-              <span><span className="text-gold">100%</span> Hit@5</span><span><span className="text-gold">5/5</span> attacks blocked</span><span><span className="text-gold">948</span> chunks indexed</span>
+              <span><span className="text-gold">2</span> live AI apps</span><span><span className="text-gold">5/5</span> attacks blocked</span><span><span className="text-gold">239</span> automated checks</span>
             </div>
           </motion.div>
         </div>
@@ -67,6 +67,11 @@ export default function App() {
           {projects.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.1}>
               <article className="glass overflow-hidden rounded-2xl">
+                {p.image && (
+                  <a href={p.live} target="_blank" rel="noreferrer" className="block border-b border-line">
+                    <img src={p.image} alt={`${p.title} screenshot`} loading="lazy" className="aspect-[16/9] w-full object-cover object-top transition duration-500 hover:opacity-90" />
+                  </a>
+                )}
                 <div className="p-6 sm:p-8">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>

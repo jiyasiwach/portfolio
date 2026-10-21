@@ -17,11 +17,27 @@ export const about = [
 
 export const projects = [
   {
+    title: 'CropWise — AI Farming Assistant',
+    subtitle: "Crop advice, disease diagnosis, yield forecasts and schemes for India's small farmers — in 6 languages, by voice or text",
+    live: 'https://cropwise-six.vercel.app',
+    code: 'https://github.com/jiyasiwach/cropwise',
+    image: '/cropwise.jpg',
+    stack: ['Python', 'FastAPI', 'scikit-learn', 'SHAP', 'Hybrid RAG (BM25 + LSA + RRF)', 'Vision LLM', 'Gemini via OpenRouter', 'React', 'TypeScript', 'Tailwind', 'Vercel'],
+    points: [
+      'Crop recommendation from live soil (ISRIC SoilGrids) and 30 days of weather, with SHAP reasons per prediction. Random Forest chosen over three other model families by 5-fold CV: 97.0% from a town estimate, 99.6% with a Soil Health Card; an IsolationForest warns on unusual readings.',
+      'KrishiMitra: a grounded RAG assistant with tool calling that cites every answer and translates Indic questions for retrieval. Hit@5 1.00, 97% of answers judged faithful to their sources, 5/5 prompt-injection attacks blocked.',
+      'Crop Doctor: leaf photo → likely disease and advice quoted only from cited TNAU / Government of India sources; refuses non-plant or low-confidence photos. 92% top-1 at ~$0.0002 per check, with the known failure published.',
+      'Yield forecast: gradient-boosted quantile model on 210,000 district-seasons of Government of India crop statistics, tested only on unseen years (10.7% median error vs 10.9% for last season). Plus 24 verified government schemes with live Agriculture Ministry updates.',
+    ],
+    metrics: [['97%', 'crop model (CV)'], ['1.00', 'Hit@5'], ['92%', 'Crop Doctor top-1'], ['239', 'automated checks']],
+    embed: false,
+  },
+  {
     title: 'CyberSec RAG Copilot',
     subtitle: 'Grounded security Q&A with citations, guardrail and evals',
     live: 'https://cybersec-rag-copilot-tan.vercel.app',
     code: 'https://github.com/jiyasiwach/cybersec-rag-copilot',
-    stack: ['Python', 'FastAPI', 'ChromaDB', 'BM25 / RRF', 'LLM via OpenRouter', 'React', 'TypeScript', 'Docker', 'Render', 'Vercel'],
+    stack: ['Python', 'FastAPI', 'ChromaDB', 'BM25 / RRF', 'LLM via OpenRouter', 'React', 'TypeScript', 'Tailwind CSS', 'Docker', 'Render', 'Vercel'],
     points: [
       'Answers only from MITRE ATT&CK (706 techniques), OWASP Top 10 and CISA KEV — 948 indexed chunks — and cites the exact source passage for every claim; refuses instead of hallucinating.',
       'Hybrid retrieval: vector search + BM25 fused with Reciprocal Rank Fusion and an exact-ID boost. 100% Hit@5, 1.0 MRR on the test set (0.87 MRR for BM25 alone).',
@@ -57,9 +73,9 @@ export const experience = [
 
 export const skills: [string, string[]][] = [
   ['Generative AI & LLMs', ['RAG', 'Hybrid retrieval', 'Prompt engineering', 'LLM evaluation', 'Guardrails', 'Prompt-injection defense', 'AI agents', 'Tool calling', 'LangChain', 'LangGraph', 'Hugging Face', 'OpenAI API', 'Embeddings']],
-  ['Machine Learning & NLP', ['Scikit-learn', 'PyTorch', 'TensorFlow', 'Text classification', 'TF-IDF', 'Feature engineering', 'Anomaly detection']],
+  ['Machine Learning & NLP', ['Scikit-learn', 'Random Forest', 'Gradient boosting', 'Quantile regression', 'SHAP explainability', 'Vision LLMs', 'PyTorch', 'TensorFlow', 'Text classification', 'TF-IDF', 'Feature engineering', 'Anomaly detection']],
   ['Data & Vector Stores', ['Python', 'SQL', 'Pandas', 'NumPy', 'ChromaDB', 'FAISS', 'MongoDB', 'MySQL', 'Oracle']],
-  ['Backend & Deployment', ['FastAPI', 'REST / SSE', 'Node.js', 'React', 'TypeScript', 'Docker', 'CI/CD', 'Render', 'Vercel', 'AWS (basics)', 'OCI']],
+  ['Backend & Deployment', ['FastAPI', 'REST / SSE', 'Node.js', 'React', 'TypeScript', 'Tailwind CSS', 'Docker', 'CI/CD', 'Render', 'Vercel', 'AWS (basics)', 'OCI']],
   ['Security AI', ['MITRE ATT&CK', 'OWASP Top 10', 'CISA KEV', 'Log analysis', 'Threat intelligence', 'Digital forensics', 'VAPT basics']],
 ];
 
