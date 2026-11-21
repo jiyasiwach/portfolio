@@ -11,8 +11,8 @@ export const profile = {
 };
 
 export const about = [
-  'AI Engineer at Magppie Wellness Kitchen, where I design and ship Generative AI and ML systems end to end: an AI-automated call system (agentic workflows + voice AI), RAG knowledge flows with guardrails and structured outputs, predictive ML pipelines on industrial data, and the architecture of the company\'s Learning & Development portal.',
-  'B.Tech in Computer Science (Cyber Security & Digital Forensics) at Manav Rachna. I care about AI that can be trusted: retrieval you can cite, guardrails you can test, and evals you can show.',
+  'AI Engineer at Magppie Wellness Kitchen (converted from intern in September 2026), where I design and ship Generative AI systems end to end: an AI-automated sales calling system (agentic workflows + voice AI), RAG knowledge flows with guardrails and structured outputs, the Learning & Development portal, and Magppie\'s in-house ERP, the "10x Engine".',
+  'Final-year B.Tech in Computer Science (Cyber Security & Digital Forensics) at Manav Rachna, graduating June 2027. I care about AI that can be trusted: retrieval you can cite, guardrails you can test, and evals you can show.',
 ];
 
 export const projects = [
@@ -48,6 +48,33 @@ export const projects = [
     embed: true,
   },
   {
+    title: 'SentinelAI — AI SOC Investigation Platform',
+    subtitle: 'Turns raw Wazuh, Splunk and Elastic alerts into explainable, prioritised investigations',
+    live: 'https://sentinelai-soc-platform.vercel.app',
+    code: 'https://github.com/jiyasiwach/sentinelai-soc-platform',
+    stack: ['Python', 'FastAPI', 'SQLAlchemy', 'Claude / OpenAI-compatible LLMs', 'React', 'Docker', 'GitHub Actions', 'Vercel'],
+    points: [
+      'Alerts go through IOC extraction, threat-intel enrichment, MITRE ATT&CK mapping (35 techniques, 12 tactics) and correlation to an explainable 0–100 risk score where every point carries a written reason.',
+      'Provider-agnostic AI analyst (Claude, any OpenAI-compatible model, or a deterministic offline engine): untrusted log data is fenced against prompt injection and the output is schema-validated — the AI recommends, never executes.',
+      'Vulnerability-assessment module imports Nmap XML and Nessus/OpenVAS findings to prioritise alerts by CVSS and asset criticality; 91 automated tests, RBAC, audit log and login throttling.',
+    ],
+    metrics: [['35', 'ATT&CK techniques'], ['0–100', 'explainable risk'], ['91', 'automated tests'], ['3', 'SIEM sources']],
+    embed: false,
+  },
+  {
+    title: 'Travel Reimbursement Approval Agent',
+    subtitle: 'An agentic GenAI prototype that approves, trims, rejects or escalates expense claims against policy',
+    code: 'https://github.com/jiyasiwach/travel-reimbursement-agent',
+    stack: ['Python', 'LLM tool calling', 'Anthropic / OpenAI / OpenRouter', 'TF-IDF retrieval', 'pandas', 'Jupyter'],
+    points: [
+      'Retrieves the relevant policy rules, calls eight policy tools (receipts, per-diem caps, approval tiers, late submission) and returns structured JSON with cited rule ids.',
+      'A deterministic policy engine is the source of truth for every amount; LLM output is schema-validated and reconciled, and anything uncertain goes to Manual Review instead of a forced decision.',
+      'Audit trail of retrieved context and tools used, a results dashboard, prompt-injection handling and 39 automated tests.',
+    ],
+    metrics: [['8', 'policy tools'], ['4', 'decision types'], ['39', 'tests passing'], ['JSON', 'structured output']],
+    embed: false,
+  },
+  {
     title: 'AI-Powered Log Anomaly Detection',
     subtitle: 'Real-time log analysis for security threats',
     stack: ['Python', 'Machine Learning', 'Cybersecurity AI'],
@@ -58,14 +85,16 @@ export const projects = [
 ];
 
 export const experience = [
-  { role: 'AI Engineer', org: 'Magppie Wellness Kitchen · Delhi NCR', dates: 'Jun 2026 – Present',
-    points: ['AI automated call system — agentic workflows, LLM integration and voice AI — cutting manual calling for the sales team.',
-      'RAG knowledge flows with prompt engineering, guardrails and structured outputs for accurate product answers from company data.',
-      'Architecture and development of the corporate Learning & Development portal.',
-      'Generative-AI applications and predictive ML pipelines on industrial business data.'] },
+  { role: 'AI Engineer', org: 'Magppie Wellness Kitchen · Delhi NCR', dates: 'Sep 2026 – Present',
+    points: ['Building Magppie\'s in-house ERP, the "10x Engine": config-driven workflows for 20+ departments, Zoho CRM sync, a sales autodialer on Ozonetel with AI call dispositions, and department dashboards (Node.js, Next.js, PostgreSQL, Vercel).',
+      'AI-automated sales calling system — agentic workflows, LLM integration and voice AI — used daily by the sales team.',
+      'RAG knowledge flows with prompt engineering, guardrails and structured outputs that answer only from approved company material.',
+      'Architecture of the Learning & Development portal for Magppie and Sunrooof: server-side grading and a grounded LLM assistant.'] },
+  { role: 'AI Intern (paid)', org: 'Magppie Wellness Kitchen · Delhi NCR', dates: 'Jun – Sep 2026',
+    points: ['Built prompt and RAG workflows for the AI calling system and the L&D portal; converted to a full-time AI Engineer.'] },
   { role: 'Data Science & Analyst Intern', org: 'ShadowFox', dates: 'Jul 2025 – Jun 2026',
     points: ['Predictive analytics on engineering datasets (Python, Pandas, Scikit-learn); Exceptional Performance honors.'] },
-  { role: 'Intern – Forensic & Cyber Laws', org: 'Delhi Police', dates: 'Jun 2026',
+  { role: 'Intern – Forensic & Cyber Laws', org: 'Delhi Police', dates: 'May – Jun 2026',
     points: ['Cybersecurity frameworks and digital-forensics workflows; data integrity and digital-evidence protocols.'] },
   { role: 'Full Stack Developer Intern', org: 'TechnoHacks Online', dates: 'Jun – Jul 2025',
     points: ['React.js dashboard on the OpenWeather REST API with optimized real-time rendering.'] },
@@ -89,3 +118,6 @@ export const leadership = [
   'PR & Media Head, MRISA – Manav Rachna InfoSec Army (2024 – present)', 'General Secretary, HackWithIndia Student Chapter',
   'Student Ambassador, SET CSE Specialization, Manav Rachna (2025 – present)', 'Core Organizer, ENIGMA Cybersecurity CTF & Learn IT Tour 2025',
 ];
+
+/** Tags for the 3D skills sphere. */
+export const sphereTags = ['RAG', 'LLMs', 'AI Agents', 'LangGraph', 'LangChain', 'Prompt Engineering', 'LLM Evals', 'Guardrails', 'Tool Calling', 'Python', 'FastAPI', 'PyTorch', 'scikit-learn', 'SHAP', 'ChromaDB', 'FAISS', 'Embeddings', 'Vision LLMs', 'NLP', 'SQL', 'Docker', 'React', 'Next.js', 'TypeScript', 'MITRE ATT&CK', 'OWASP', 'Prompt-injection defence', 'Claude', 'OpenAI', 'Gemini'];

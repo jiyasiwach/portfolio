@@ -1,32 +1,39 @@
-import { motion } from 'framer-motion';
-import Globe from './components/Globe';
+import { lazy, Suspense } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
+const Globe = lazy(() => import('./components/Globe'));
+import SkillSphere from './components/SkillSphere';
+import Tilt from './components/Tilt';
 import Typewriter from './components/Typewriter';
 import { Chip, Reveal, Section } from './components/Section';
-import { about, certifications, experience, leadership, profile, projects, skills } from './data';
+import { about, certifications, experience, leadership, profile, projects, skills, sphereTags } from './data';
 
 const nav = [['About', '#about'], ['Projects', '#projects'], ['Experience', '#experience'], ['Skills', '#skills'], ['Contact', '#contact']];
 
 export default function App() {
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen overflow-x-hidden">
+      <motion.div className="fixed inset-x-0 top-0 z-40 h-0.5 origin-left bg-gold" style={{ scaleX: progress }} />
       {/* nav */}
-      <header className="fixed inset-x-0 top-0 z-30">
-        <div className="glass mx-auto mt-3 flex max-w-5xl items-center justify-between rounded-full px-5 py-2.5">
-          <a href="#top" className="font-mono text-sm text-gold">jiya<span className="text-muted">::</span>siwach</a>
-          <nav className="hidden gap-6 text-sm text-muted sm:flex">
-            {nav.map(([l, h]) => <a key={h} href={h} className="hover:text-white">{l}</a>)}
+      <header className="fixed inset-x-0 top-0 z-30 px-3">
+        <div className="glass mx-auto mt-3 flex max-w-5xl items-center justify-between gap-3 rounded-full px-4 py-2.5 sm:px-5">
+          <a href="#top" className="shrink-0 font-mono text-sm text-gold">jiya<span className="text-muted">::</span>siwach</a>
+          <nav className="flex min-w-0 gap-4 overflow-x-auto text-sm text-muted [scrollbar-width:none] sm:gap-6">
+            {nav.map(([l, h]) => <a key={h} href={h} className="shrink-0 hover:text-white">{l}</a>)}
           </nav>
-          <a href={profile.resume} download className="rounded-full bg-gold px-4 py-1.5 text-sm font-semibold text-bg hover:bg-yellow-300">Résumé ↓</a>
+          <a href={profile.resume} download className="hidden shrink-0 rounded-full bg-gold px-4 py-1.5 text-sm font-semibold text-bg hover:bg-yellow-300 sm:inline-block">Résumé ↓</a>
         </div>
       </header>
 
       {/* hero */}
       <section id="top" className="relative flex min-h-screen items-center overflow-hidden">
-        <Globe />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,#0e0e10_85%)]" />
-        <div className="relative mx-auto w-full max-w-5xl px-5 sm:px-8">
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-            <div className="font-mono text-sm text-gold">Hello, I'm</div>
+        <Suspense fallback={null}><Globe /></Suspense>
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_65%_50%,transparent_25%,#0e0e10_85%)]" />
+        <div className="relative mx-auto w-full max-w-5xl px-5 pt-40 sm:px-8 md:pt-0">
+          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="md:max-w-[60%]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 font-mono text-xs text-emerald-300"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />Open to AI / ML / GenAI roles · immediate joiner</div>
+            <div className="mt-5 font-mono text-sm text-gold">Hello, I'm</div>
             <h1 className="mt-2 text-5xl font-extrabold tracking-tight text-white sm:text-7xl">{profile.name}</h1>
             <div className="mt-4 h-10 text-2xl font-semibold sm:text-3xl"><Typewriter words={profile.roles} className="gold-text" /></div>
             <p className="mt-5 max-w-xl text-lg text-muted">{profile.tagline}</p>
@@ -35,12 +42,13 @@ export default function App() {
               <a href={projects[0].live} target="_blank" rel="noreferrer" className="rounded-md border border-gold-dim px-5 py-2.5 font-semibold text-gold hover:bg-gold/10">Try CropWise ↗</a>
               <a href={profile.github} target="_blank" rel="noreferrer" className="rounded-md border border-line px-5 py-2.5 text-text hover:border-gold-dim">GitHub</a>
             </div>
-            <div className="mt-10 flex gap-8 font-mono text-xs text-muted">
-              <span><span className="text-gold">2</span> live AI apps</span><span><span className="text-gold">5/5</span> attacks blocked</span><span><span className="text-gold">239</span> automated checks</span>
+            <div className="mt-10 flex flex-wrap gap-x-8 gap-y-2 font-mono text-xs text-muted">
+              <span><span className="text-gold">4</span> live AI apps</span><span><span className="text-gold">5/5</span> attacks blocked</span><span><span className="text-gold">1.00</span> Hit@5</span>
             </div>
           </motion.div>
         </div>
         <a href="#about" className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-muted">↓</a>
+        <div className="absolute bottom-8 right-6 hidden font-mono text-[11px] text-muted/70 md:block">drag to spin ⟲</div>
       </section>
 
       {/* about */}
@@ -52,8 +60,10 @@ export default function App() {
               <div className="text-gold">// quick facts</div>
               <div className="mt-3 space-y-2 text-muted">
                 <div>role: <span className="text-text">AI Engineer @ Magppie</span></div>
+                <div>building: <span className="text-text">GenAI apps + the 10x Engine ERP</span></div>
                 <div>degree: <span className="text-text">B.Tech CSE (Cyber Security)</span></div>
                 <div>base: <span className="text-text">{profile.location}</span></div>
+                <div>grad: <span className="text-text">June 2027</span></div>
                 <div>open to: <span className="text-text">AI / ML / GenAI roles</span></div>
               </div>
             </div>
@@ -66,6 +76,7 @@ export default function App() {
         <div className="space-y-8">
           {projects.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.1}>
+              <Tilt className="rounded-2xl">
               <article className="glass overflow-hidden rounded-2xl">
                 {p.image && (
                   <a href={p.live} target="_blank" rel="noreferrer" className="block border-b border-line">
@@ -100,6 +111,7 @@ export default function App() {
                   </div>
                 )}
               </article>
+              </Tilt>
             </Reveal>
           ))}
         </div>
@@ -123,6 +135,8 @@ export default function App() {
 
       {/* skills */}
       <Section id="skills" kicker="04" title="Skills">
+        <Reveal><SkillSphere tags={sphereTags} /></Reveal>
+        <p className="mb-8 mt-2 text-center font-mono text-xs text-muted">drag the sphere · hover to pause</p>
         <div className="grid gap-4 sm:grid-cols-2">
           {skills.map(([group, items], i) => (
             <Reveal key={group} delay={i * 0.06}>
@@ -141,7 +155,7 @@ export default function App() {
         <Reveal>
           <div className="glass rounded-2xl p-8 text-center">
             <p className="text-lg text-text/90">Open to AI Engineer, ML Engineer and GenAI/LLM roles — Delhi NCR, hybrid or remote.</p>
-            <a href={`mailto:${profile.email}`} className="mt-5 inline-block text-2xl font-bold text-gold hover:underline">{profile.email}</a>
+            <a href={`mailto:${profile.email}`} className="mt-5 inline-block break-all text-xl font-bold text-gold hover:underline sm:text-2xl">{profile.email}</a>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <a href={profile.linkedin} target="_blank" rel="noreferrer" className="rounded-md border border-gold-dim px-4 py-2 text-gold hover:bg-gold/10">LinkedIn</a>
               <a href={profile.github} target="_blank" rel="noreferrer" className="rounded-md border border-gold-dim px-4 py-2 text-gold hover:bg-gold/10">GitHub</a>
