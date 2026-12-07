@@ -7,7 +7,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
+const MODELS = [...new Set([process.env.GROQ_MODEL || 'openai/gpt-oss-20b', 'openai/gpt-oss-120b'])];
 const MAX_TURNS = 10;
 const MAX_CHARS = 600;
 const LIMIT = 12; // requests per IP per window
@@ -19,7 +19,11 @@ function loadKnowledge() {
   return knowledge;
 }
 
-function systemPrompt() {
+const VOICE = `
+
+VOICE MODE: your reply will be spoken aloud by a voice assistant on the site. Speak in first person as Jiya's portfolio guide. Use 1–3 short, natural spoken sentences. No markdown, bullets, links, URLs or emoji. Say "the Projects section" instead of a link. End with a brief offer of what you can tell them next.`;
+
+function systemPrompt(voice = false) {
   return `You are "Ask about Jiya", a friendly guide on Jiya Siwach's portfolio website. Visitors are recruiters, hiring managers and founders.
 
 RULES
@@ -34,7 +38,7 @@ RULES
 KNOWLEDGE
 """
 ${loadKnowledge()}
-"""`;
+"""${voice ? VOICE : ''}`;
 }
 
 const hits = new Map<string, number[]>();
@@ -61,8 +65,10 @@ export async function POST(request: Request): Promise<Response> {
   if (rateLimited(ip)) return text("You've asked a lot of questions in a short time — please try again in a few minutes, or email Jiya directly.", 429);
 
   let messages: Msg[];
+  let voice = false;
   try {
     const body = await request.json();
+    voice = body?.mode === 'voice';
     messages = (Array.isArray(body?.messages) ? body.messages : [])
       .filter((m: Msg) => (m?.role === 'user' || m?.role === 'assistant') && typeof m.content === 'string')
       .slice(-MAX_TURNS)
@@ -70,11 +76,17 @@ export async function POST(request: Request): Promise<Response> {
   } catch { return text('Bad request.', 400); }
   if (!messages.length || messages[messages.length - 1].role !== 'user') return text('Ask a question.', 400);
 
-  const upstream = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+  const call = (model: string) => fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
     headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ model: MODEL, stream: true, temperature: 0.2, max_tokens: 400, messages: [{ role: 'system', content: systemPrompt() }, ...messages] }),
+    body: JSON.stringify({ model, stream: true, temperature: 0.2, max_tokens: 400, messages: [{ role: 'system', content: systemPrompt(voice) }, ...messages] }),
   });
+  // Free tier has a per-minute token limit per model: on 429, fall back to the next model.
+  let upstream = await call(MODELS[0]);
+  for (const m of MODELS.slice(1)) {
+    if (upstream.status !== 429) break;
+    upstream = await call(m);
+  }
   if (!upstream.ok || !upstream.body) {
     console.error('groq error', upstream.status, await upstream.text().catch(() => ''));
     return text('The assistant is busy right now — please try again shortly, or email Jiya.', 502);
@@ -84,6 +96,7 @@ export async function POST(request: Request): Promise<Response> {
   const decoder = new TextDecoder();
   const encoder = new TextEncoder();
   let buf = '';
+  let sent = false;
   const stream = upstream.body.pipeThrough(new TransformStream<Uint8Array, Uint8Array>({
     transform(chunk, ctl) {
       buf += decoder.decode(chunk, { stream: true });
@@ -94,9 +107,12 @@ export async function POST(request: Request): Promise<Response> {
         if (!data || data === '[DONE]' || !line.startsWith('data:')) continue;
         try {
           const delta = JSON.parse(data).choices?.[0]?.delta?.content;
-          if (delta) ctl.enqueue(encoder.encode(delta));
+          if (delta) { sent = true; ctl.enqueue(encoder.encode(delta)); }
         } catch { /* partial line */ }
       }
+    },
+    flush(ctl) {
+      if (!sent) ctl.enqueue(encoder.encode('Sorry, I didn\'t catch an answer that time. Please ask again, or email Jiya from the Contact section.'));
     },
   }));
   return new Response(stream, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });

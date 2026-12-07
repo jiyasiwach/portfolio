@@ -5,6 +5,7 @@ import SkillSphere from './components/SkillSphere';
 import Tilt from './components/Tilt';
 import Typewriter from './components/Typewriter';
 import AskJiya from './components/AskJiya';
+import VoiceGuide from './components/VoiceGuide';
 import { Chip, Reveal, Section } from './components/Section';
 import { about, certifications, experience, leadership, profile, projects, skills, sphereTags } from './data';
 
@@ -167,6 +168,7 @@ export default function App() {
       </Section>
       <footer className="pb-8 text-center font-mono text-xs text-muted">© {new Date().getFullYear()} Jiya Siwach · built with React, Three.js &amp; Vite</footer>
       <AskJiya />
+      <VoiceGuide />
     </div>
   );
 }

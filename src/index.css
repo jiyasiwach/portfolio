@@ -20,3 +20,17 @@ body { background: var(--color-bg); color: var(--color-text); font-family: var(-
 .gold-text { background: linear-gradient(90deg, #f5c450, #ffe9a8, #b4821e); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .caret::after { content: "▍"; color: var(--color-gold); animation: blink 1s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
+
+/* Siri-style voice orb */
+.orb { position: relative; width: 60px; height: 60px; border-radius: 9999px; cursor: pointer;
+  background: conic-gradient(from 0deg, #f5c450, #ff7ab6, #8b5cf6, #38bdf8, #34d399, #f5c450);
+  animation: orb-spin 6s linear infinite; box-shadow: 0 0 24px #f5c45055, 0 0 48px #8b5cf633; transition: transform .3s; filter: saturate(1.1); }
+.orb::after { content: ""; position: absolute; inset: -6px; border-radius: inherit; background: inherit; filter: blur(14px); opacity: .55; z-index: -1; }
+.orb-core { position: absolute; inset: 7px; border-radius: inherit; background: radial-gradient(circle at 35% 30%, #ffffffcc, #0e0e10 70%); opacity: .85; }
+.orb:hover { transform: scale(1.06); }
+.orb-listening { animation: orb-spin 2s linear infinite, orb-pulse 1s ease-in-out infinite; }
+.orb-thinking { animation: orb-spin 1s linear infinite; }
+.orb-speaking { animation: orb-spin 3s linear infinite, orb-talk .35s ease-in-out infinite alternate; }
+@keyframes orb-spin { to { rotate: 360deg; } }
+@keyframes orb-pulse { 50% { transform: scale(1.15); } }
+@keyframes orb-talk { from { transform: scale(1); } to { transform: scale(1.12); } }

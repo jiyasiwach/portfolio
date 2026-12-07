@@ -23,7 +23,7 @@ function render(s: string): ReactNode[] {
       return <a key={i} href={href} target={internal ? undefined : '_blank'} rel="noreferrer" className="text-gold underline underline-offset-2">{link[1]}</a>;
     }
     const bold = part.match(/^\*\*([^*]+)\*\*$/);
-    if (bold) return <strong key={i} className="text-white">{bold[1]}</strong>;
+    if (bold) return <strong key={i} className="text-white">{render(bold[1])}</strong>;
     return part;
   });
 }
